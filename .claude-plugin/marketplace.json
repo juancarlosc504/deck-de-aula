@@ -1,0 +1,15 @@
+{
+  "name": "deck-de-aula",
+  "description": "Full lecture decks for the claude.ai Slides artifact, on any topic, with equations, figures and live canvas animations",
+  "owner": {
+    "name": "Juan Carlos",
+    "email": "juancarlosc504.fis@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "deck-de-aula",
+      "source": "./plugins/deck-de-aula",
+      "description": "From a lecture outline and a folder of references to a checked deck: LaTeX→SVG equations, Python figures, x-embed canvas animations, speaker notes on every slide"
+    }
+  ]
+}

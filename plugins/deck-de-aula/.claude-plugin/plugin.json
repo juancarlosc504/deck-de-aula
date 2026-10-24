@@ -1,0 +1,11 @@
+{
+  "name": "deck-de-aula",
+  "version": "1.0.0",
+  "description": "Full lecture decks (claude.ai Slides artifact) on any topic, from a lecture outline and a folder of references: LaTeX→SVG equations, reproducible Python figures, live canvas animations (x-embed), speaker notes on every slide, fact checks and a pre-publish checker",
+  "author": {
+    "name": "Juan Carlos",
+    "email": "juancarlosc504.fis@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["slides", "lecture", "teaching", "animation", "canvas", "latex", "matplotlib", "medical-physics"]
+}

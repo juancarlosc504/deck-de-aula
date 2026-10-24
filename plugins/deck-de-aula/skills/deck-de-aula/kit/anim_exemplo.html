@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0;overflow:hidden"><canvas id="c"></canvas><script>addEventListener('mousedown',e=>e.preventDefault(),true);addEventListener('focus',()=>{try{parent.focus()}catch(e){}});
+const cv=document.getElementById('c'),g=cv.getContext('2d');const W0=1664,H0=420;
+function rs(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';const s=Math.min(innerWidth/W0,innerHeight/H0);g.setTransform(d*s,0,0,d*s,0,0);}
+rs();addEventListener('resize',rs);
+const F='system-ui,-apple-system,"Segoe UI",sans-serif';const vg=(v,n)=>v.toFixed(n).replace('.',',').replace('-','−');
+const DARK='#1C2A3A',BODY='#4A5462',ACC='#A34A1C',BLUE='#2F5D8A',LINE='#DDD5C5',MUTED='#6B7280';
+// EXEMPLO do kit (substituir): decaimento N = N0·2^(−t/T½), ILUSTRATIVO; 200 núcleos, cada um decai com prob. ln2/T½·dt
+const N0=200,TH=2,TS=4*TH,TF=4,TOT=TS+TF,lam=Math.LN2/TH;let t0,last,nuc=[],vivos=N0;
+const X0=760,X1=1620,Y0=80,Y1=340,lx=t=>X0+(X1-X0)*t/TS,ly=n=>Y1-(Y1-Y0)*n/N0;
+function zera(){nuc=[];for(let i=0;i<N0;i++)nuc.push({x:40+(i%20)*32,y:110+Math.floor(i/20)*24,d:-1});vivos=N0;}zera();
+function fr(now){if(t0===undefined){t0=now;last=now;}let t=(now-t0)/1000;if(t>TOT){t0=now;t=0;zera();}
+const dt=Math.min(0.05,(now-last)/1000);last=now;const ts=Math.min(t,TS);
+if(t<TS)nuc.forEach(p=>{if(p.d<0&&Math.random()<lam*dt){p.d=ts;vivos--;}});
+g.clearRect(0,0,W0,H0);g.fillStyle='#FFFFFF';g.strokeStyle=LINE;g.lineWidth=2;g.beginPath();g.roundRect(1,1,W0-2,H0-2,16);g.fill();g.stroke();
+// núcleos: azul = intacto, cinza = já decaiu
+nuc.forEach(p=>{g.fillStyle=p.d<0?BLUE:'#C9CED6';g.beginPath();g.arc(p.x,p.y,9,0,7);g.fill();});
+g.font='24px '+F;g.fillStyle=BODY;g.textAlign='left';g.fillText('restam '+vivos+' de '+N0,40,370);
+// gráfico: curva teórica + contagem simulada
+g.strokeStyle=LINE;g.lineWidth=1;for(let k=0;k<=4;k++){const x=lx(k*TH);g.beginPath();g.moveTo(x,Y0);g.lineTo(x,Y1);g.stroke();
+ g.fillStyle=BODY;g.textAlign='center';g.fillText(k+' T½',x,Y1+32);}
+g.strokeStyle=BODY;g.lineWidth=1.5;g.strokeRect(X0,Y0,X1-X0,Y1-Y0);
+g.strokeStyle=BLUE;g.lineWidth=3;g.beginPath();for(let i=0;i<=200;i++){const tt=TS*i/200;i?g.lineTo(lx(tt),ly(N0*Math.pow(2,-tt/TH))):g.moveTo(lx(tt),ly(N0));}g.stroke();
+g.fillStyle=DARK;g.beginPath();g.arc(lx(ts),ly(vivos),8,0,7);g.fill();
+g.font='600 26px '+F;g.textAlign='left';
+if(t<TS){g.fillStyle=DARK;g.fillText('Cada núcleo decai ao acaso; o conjunto segue a exponencial',24,44);}
+else{g.fillStyle=ACC;g.fillText('A cada meia-vida, metade do que restava: 200 → 100 → 50 → 25 → ≈ 12',24,44);}
+requestAnimationFrame(fr);}
+requestAnimationFrame(fr);
+</script></body></html>
