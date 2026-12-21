@@ -21,7 +21,7 @@ Canvas 1920 × 1080; margens de 128 px; slide de conteúdo com `padding: 128px 1
 | `figura(w=980, h=600)` | 600; coluna lateral com 636 px de largura (≈ 38 caracteres por linha a 28 px) |
 | `imagem(w=1600, h=400–560)` + `para` | h + 36 + linhas × 43 |
 
-Passou do orçamento: encurte texto, reduza `h` da figura (≤ 540 com título de 2 linhas) ou divida o slide. Nunca baixe
+Um slide = uma tela: nada rola nem fica abaixo do limite de `mede_slides.py --todos`. Passou do orçamento: encurte texto, reduza `h` da figura (≤ 540 com título de 2 linhas) ou divida o slide. Nunca baixe
 fonte abaixo de 24 px.
 
 ## Larguras

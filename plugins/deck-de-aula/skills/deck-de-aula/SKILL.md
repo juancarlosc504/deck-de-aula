@@ -77,10 +77,12 @@ em `Deck/fontes/`, e a literatura é a pasta de referências do trabalho (sem `l
    resposta, conteúdo → fechamento (cadeia + destaque escuro) → referências (1–2 slides). Rodapé = só o título da aula.
    Nota de apoio em todo slide: fonte, o que falar, contas; "OPCIONAL (pular se faltar tempo)." nos dispensáveis.
 8. **Conferir e publicar.** `python3 gera_aulaN.py` → `python3 checa_deck.py <saida> --blobs blobs.json` (zero ERRO) →
-   com animações, `python3 mede_slides.py <saida>` (zero aviso) →
+   `python3 mede_slides.py <saida> --todos` (zero aviso; cada slide cabe numa tela, sem nada abaixo do limite: se
+   passar, encurte ou divida, nunca reduza fonte) →
    uma chamada `publish` com `url`, `root` = pasta de saída, `file_path` = `project/deck.json`, `files` = `publicar.json`.
-9. **Revisões.** Se o contexto do artifact mostrar `edits`/versão nova, leia `project/deck.json` e os slides antes
-   (o usuário pode ter editado online). Republique só os slides alterados; se a contagem n / N mudou, todos; slide
+9. **Revisões.** Ajuste pequeno de texto (palavra, número, título) o usuário pode fazer direto no artifact, no modo de
+   edição; diga isso ao entregar. Se o contexto do artifact mostrar `edits`/versão nova, leia `project/deck.json` e os
+   slides antes e leve a edição online para o gerador, senão a próxima geração a apaga. Republique só os slides alterados; se a contagem n / N mudou, todos; slide
    removido ou renomeado → `null` no `files`. Assets substituídos que não devem ficar (ex.: material não publicado):
    apague com `delete` + `path` = id.
 
